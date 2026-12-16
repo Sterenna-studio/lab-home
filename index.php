@@ -194,6 +194,7 @@ if (PHP_SAPI !== 'cli') {
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BZH Chronicles • Lab</title>
   <link rel="stylesheet" href="lab.css">
   <link rel="stylesheet" href="lab-home.css">
@@ -237,6 +238,7 @@ if (PHP_SAPI !== 'cli') {
       </div>
     </section>
 
+    <h2 class="lab-section-title">Projets</h2>
     <main class="grid" id="lab-grid">
 <?php lab_render_cards($projects['main']); ?>
 

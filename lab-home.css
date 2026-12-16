@@ -1,10 +1,184 @@
-/* Ajouts de l'accueil généré (lab.css reste celui du Lab). */
-.visual.emoji { background: none; filter: none; animation: none; display: flex; align-items: center;
-  justify-content: center; font-size: 4rem; line-height: 1; text-shadow: 0 0 12px #0ff; }
+/*
+ * Accueil du Lab : mise au propre, même ambiance (néon cyan/magenta sur fond sombre).
+ * Chargé après lab.css : ne touche ni à la CIG, ni au Voyageur, ni au Module X.
+ */
+
+:root {
+  --lab-cyan: #0ff;
+  --lab-magenta: #f0f;
+  --lab-text: #e6f1ff;
+  --lab-muted: #8fa3bd;
+  --lab-panel: rgba(16, 18, 36, 0.88);
+  --lab-line: rgba(0, 255, 255, 0.22);
+  --lab-radius: 14px;
+}
+
+/* --- Base -------------------------------------------------------------- */
+body {
+  font-family: 'Share Tech Mono', ui-monospace, 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
+  line-height: 1.5;
+}
+#main-content { padding-bottom: 1rem; }
+
+:where(a, button):focus-visible {
+  outline: 2px solid var(--lab-cyan);
+  outline-offset: 3px;
+}
+
+/* --- En-tête ----------------------------------------------------------- */
+header { margin: 2.5rem 1rem 1.5rem; }
+h1 {
+  margin: 0 0 .6rem;
+  font-size: clamp(1.9rem, 6vw, 3rem);
+  letter-spacing: .02em;
+  line-height: 1.1;
+}
+#user-status { margin: 0 0 .8rem; color: var(--lab-muted); font-size: .95rem; }
+#auth-btn {
+  background: rgba(0, 255, 255, .08);
+  color: var(--lab-cyan);
+  border: 1px solid var(--lab-cyan);
+  padding: .5rem 1.1rem;
+  border-radius: 999px;
+  font: inherit;
+  font-size: .9rem;
+  cursor: pointer;
+  transition: background .2s, box-shadow .2s;
+}
+#auth-btn:hover { background: rgba(0, 255, 255, .22); box-shadow: 0 0 12px rgba(0, 255, 255, .4); }
+#auth-btn:empty { display: none; }
+
+/* --- Classement : plus sobre, même famille que les cartes --------------- */
+#leaderboard-section { max-width: 760px; margin: 1rem 0 2.5rem; }
+.leaderboard-header-controls { margin-bottom: .75rem; gap: 1rem; }
+.leaderboard-header-controls h2 {
+  font-size: 1.25rem;
+  text-shadow: none;
+  letter-spacing: .03em;
+}
+.collapse-btn, .sort-btn { border-radius: 999px; padding: .4rem .95rem; font-size: .85rem; }
+.sort-btn:hover, .sort-btn.active { transform: none; }
+.leaderboard-container {
+  background: var(--lab-panel);
+  border: 1px solid var(--lab-line);
+  border-radius: var(--lab-radius);
+  padding: 1.25rem;
+  box-shadow: 0 0 24px rgba(0, 255, 255, .12);
+}
+.leaderboard-container.collapsed { max-height: 56px; padding: .9rem 1.25rem; }
+.leaderboard-table-header {
+  grid-template-columns: 72px 1fr 110px;
+  padding: .55rem .8rem;
+  margin-bottom: .5rem;
+  font-size: .8rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.leaderboard-table-header > :last-child { text-align: right; }
+.leaderboard-item { grid-template-columns: 72px 1fr 110px; padding: .6rem .8rem; }
+.leaderboard-item:hover { transform: none; }
+.leaderboard-item.current-user { transform: none; border-width: 1px; }
+.leaderboard-list {
+  max-height: 320px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 255, 255, .4) transparent;
+}
+.refresh-btn { padding: .65rem 1rem; font-size: .9rem; }
+
+/* --- Titres de section -------------------------------------------------- */
+.lab-section-title,
+.lab-previews > h2 {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 0 1rem;
+  padding-bottom: .5rem;
+  border-bottom: 1px solid var(--lab-line);
+  font-size: 1.05rem;
+  font-weight: normal;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--lab-cyan);
+  z-index: 1;
+  position: relative;
+}
+
+/* --- Grille et cartes ---------------------------------------------------- */
+.grid { gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.25rem 1.1rem 1.35rem;
+  border: 1px solid var(--lab-line);
+  border-radius: var(--lab-radius);
+  background: var(--lab-panel);
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 0 18px rgba(0, 255, 255, .35); }
+.card h2 { margin: 0 0 .4rem; font-size: 1.1rem; color: var(--lab-text); }
+.card p { margin: 0; color: var(--lab-muted); font-size: .88rem; }
 .card p:empty { display: none; }
-.lab-previews { width: 90%; max-width: 1100px; margin: 3rem auto 0; z-index: 1; position: relative; }
-.lab-previews h2 { margin: 0 0 1rem; font-size: 1.1rem; opacity: .8; }
-.lab-previews-grid { width: 100%; }
-.lab-previews .card { padding: 1rem; }
-.lab-previews .visual { height: 64px; }
-.lab-previews .visual.emoji { font-size: 2.4rem; }
+
+/* Fermé : atténué mais lisible (avant : gris à 70 % de luminosité sur tout) */
+.card.locked { filter: grayscale(85%) brightness(.82); cursor: pointer; }
+.card.locked:hover { transform: none; box-shadow: 0 0 10px rgba(255, 0, 80, .45) inset; }
+
+/* Lien vers un autre site */
+.card[rel~="noopener"]::after {
+  content: "↗";
+  position: absolute;
+  top: .55rem;
+  right: .8rem;
+  color: var(--lab-muted);
+  font-size: .95rem;
+}
+
+.visual { height: 96px; margin-bottom: .9rem; width: 100%; }
+.visual.emoji {
+  background: none;
+  filter: none;
+  animation: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.4rem;
+  line-height: 1;
+  text-shadow: 0 0 14px rgba(0, 255, 255, .55);
+}
+
+/* Module X garde son gabarit d'origine, juste aligné sur la grille */
+.card.mystery, .card.unlocked-project { justify-content: flex-start; }
+
+/* --- Préversions --------------------------------------------------------- */
+.lab-previews { width: 90%; max-width: 1100px; margin: 2.5rem auto 0; position: relative; z-index: 1; }
+.lab-previews > h2 { width: 100%; color: var(--lab-muted); }
+.lab-previews-grid { width: 100%; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.lab-previews .card[data-lab] { display: grid; grid-template-columns: 44px 1fr; column-gap: .9rem; align-items: center; text-align: left; padding: .9rem 1rem; }
+.lab-previews .visual { width: 44px; height: 44px; margin: 0; grid-row: 1 / span 2; }
+.lab-previews .visual.emoji { font-size: 1.9rem; }
+.lab-previews .card h2 { font-size: .98rem; }
+.lab-previews .card p { font-size: .8rem; }
+
+/* --- Pied de page --------------------------------------------------------- */
+footer { margin: 2.5rem 0 1.5rem; text-align: center; }
+footer a { color: var(--lab-muted); text-decoration: none; border-bottom: 1px dotted currentColor; }
+footer a:hover { color: var(--lab-cyan); }
+
+/* --- Mobile ---------------------------------------------------------------- */
+@media (max-width: 768px) {
+  header { margin-top: 1.5rem; }
+  #leaderboard-section { width: 94%; }
+  .leaderboard-header-controls { flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
+  .leaderboard-sort-controls { flex-direction: row; }
+  .leaderboard-table-header, .leaderboard-item { grid-template-columns: 56px 1fr 84px; gap: .5rem; font-size: .85em; }
+  .grid { width: 94%; grid-template-columns: 1fr; gap: .8rem; }
+  .lab-section-title, .lab-previews { width: 94%; }
+  /* carte horizontale : icône à gauche, titre et description à droite (Module X garde son gabarit) */
+  .grid .card[data-lab] { display: grid; grid-template-columns: 56px 1fr; column-gap: 1rem; align-items: center; text-align: left; padding: .85rem 1rem; }
+  .grid .card[data-lab] .visual { width: 56px; height: 56px; margin: 0; grid-row: 1 / span 2; }
+  .grid .card[data-lab] .visual.emoji { font-size: 2.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch, .overlay, .visual, body[class*="alarm-level"] { animation: none !important; }
+  .card { transition: none; }
+}
