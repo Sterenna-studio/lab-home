@@ -1,0 +1,96 @@
+{
+  "_doc": "Corrections facultatives de l'accueil. Un sous-dossier du Lab apparait tout seul ; ce fichier sert a le renommer, l'ordonner, lui choisir une icone ou le masquer. Cles par dossier : title, description, emoji, visual (hologram|gear|portal|juke|plant, icones de /lab/shared/icons), order, preview (true = section Preversions).",
+  "hidden": [
+    "secret-ui"
+  ],
+  "folders": {
+    "tcg_beta": {
+      "title": "BZH Card Game",
+      "description": "Ouvre des packs et libère la puissance des Chroniques.",
+      "visual": "hologram",
+      "order": 10,
+      "preview": false
+    },
+    "vapeur": {
+      "title": "Vapeur Clicker (minimal)",
+      "description": "La version minimale du clicker à vapeur.",
+      "emoji": "⚙️",
+      "order": 25
+    },
+    "quiz": {
+      "title": "Quiz Hub",
+      "emoji": "❓",
+      "order": 60,
+      "description": "Le hub de quiz de Sterenna."
+    },
+    "timeline": {
+      "title": "ChronoTablet",
+      "emoji": "⏳",
+      "order": 70,
+      "description": "BZH Chronicles à travers les années : la tablette temporelle."
+    },
+    "plate": {
+      "title": "LoL Nameplate Builder",
+      "emoji": "🏷️",
+      "order": 80,
+      "description": "Compose ta plaque de nom pour League of Legends."
+    },
+    "PG": {
+      "title": "PokéGang",
+      "emoji": "🎮",
+      "order": 90
+    },
+    "pokegang-preview": {
+      "title": "PokéGang — préversion",
+      "description": "Version de test du jeu.",
+      "emoji": "🧪",
+      "order": 200
+    },
+    "pokegang-astra-preview": {
+      "title": "PokéGang — préversion Astra",
+      "description": "Version de test Astra.",
+      "emoji": "🧪",
+      "order": 210
+    },
+    "pokegang-itch-preview": {
+      "title": "PokéGang — préversion itch.io",
+      "description": "Version de test pour itch.io.",
+      "emoji": "🧪",
+      "order": 220
+    }
+  },
+  "links": [
+    {
+      "key": "clicker",
+      "url": "https://nitro.sterenna.fr/clicker/",
+      "title": "Steam Clicker",
+      "description": "Forger, assembler, presser : la vapeur est ta force.",
+      "visual": "gear",
+      "order": 20
+    },
+    {
+      "key": "rogue-cells",
+      "url": "https://nitro.sterenna.fr/arena/games/lab-roguelite/",
+      "title": "Rogue Cells",
+      "description": "Descends dans les abysses fractales de l'éther.",
+      "visual": "portal",
+      "order": 30
+    },
+    {
+      "key": "garden",
+      "url": "https://nitro.sterenna.fr/arena/games/lab-garden/",
+      "title": "Le Jardin",
+      "description": "Un petit coin de paradis dans les chronicles",
+      "visual": "plant",
+      "order": 40
+    },
+    {
+      "key": "jukebox",
+      "url": "https://nitro.sterenna.fr/jukebox/",
+      "title": "Le Jukebox",
+      "description": "Venez groover grâce aux enceintes du Gwen Ha Star",
+      "visual": "juke",
+      "order": 50
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+name: Deploy Lab home to OVH
+# Publie UNIQUEMENT les fichiers de la racine du Lab (~/lab). Aucun --delete et aucun sous-dossier :
+# quiz/, PG/, tcg_beta/, secret-ui/ ... appartiennent a d'autres depots ou deploiements.
+on:
+  push:
+    branches: [main]
+    paths: ['index.php', 'lab-catalog.json', 'lab-home.css', 'lab.css', 'lab.js', '.htaccess', '*.html']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: lab-home
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Setup SSH key
+        env:
+          OVH_HOST: ${{ secrets.OVH_HOST }}
+          OVH_KEY: ${{ secrets.OVH_SSH_KEY }}
+        run: |
+          set -eu
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$OVH_KEY" > ~/.ssh/lab_key
+          ssh-keyscan -T 10 -H "$OVH_HOST" >> ~/.ssh/known_hosts
+      - name: Deploy root files only
+        env:
+          OVH_HOST: ${{ secrets.OVH_HOST }}
+          OVH_USER: ${{ secrets.OVH_USER }}
+        run: |
+          set -eu
+          rsync -tz --chmod=F644 -e "ssh -i ~/.ssh/lab_key -o BatchMode=yes" \
+            index.php lab-catalog.json lab-home.css lab.css lab.js .htaccess \
+            login.html signup.html modification_profil.html reset_password.html reset_password_form.html \
+            "$OVH_USER@$OVH_HOST:/home/sterenn/lab/"
+      - name: Check public response
+        run: |
+          curl -fsSL --retry 3 'https://lab.sterenna.fr/?format=json' | python3 -c "import json,sys; d=json.load(sys.stdin); assert d['main'], d"
